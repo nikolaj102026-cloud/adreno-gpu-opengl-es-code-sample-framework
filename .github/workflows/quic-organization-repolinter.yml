@@ -15,10 +15,10 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Set up JDK 17
+      - name: Set up JDK 11
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '11'
           distribution: 'temurin'
 
       - name: Install NDK and CMake
@@ -31,7 +31,7 @@ jobs:
           find samples -name "gradlew" | while read -r gradlew_path; do
             dir=$(dirname "$gradlew_path")
             echo "=== Building in $dir ==="
-            (cd "$dir" && chmod +x gradlew && ./gradlew assembleDebug)
+            (cd "$dir" && chmod +x gradlew && ./gradlew assembleDebug --no-daemon)
           done
 
       - name: Upload APK
