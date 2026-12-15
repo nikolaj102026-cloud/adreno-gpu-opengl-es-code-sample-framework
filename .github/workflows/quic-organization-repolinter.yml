@@ -26,15 +26,16 @@ jobs:
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.2.9519653" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Build Debug APK
+      - name: Find and Build Sample APKs
         run: |
-          cd project/android
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          find samples -name "gradlew" | while read -r gradlew_path; do
+            dir=$(dirname "$gradlew_path")
+            echo "=== Building in $dir ==="
+            (cd "$dir" && chmod +x gradlew && ./gradlew assembleDebug)
+          done
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Adreno-OpenGLES-Samples-APK
           path: "**/build/outputs/apk/debug/*.apk"
-
